@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Cold Truth for Companies · Seneca BCN</title>
+<meta name="description" content="A 6-month burnout programme for men, in person on the Seneca rooftop in Barcelona. With George Garnish, founder of Seneca.">
+<meta property="og:title" content="The Cold Truth for Companies · Seneca BCN">
+<meta property="og:description" content="A 6-month burnout programme for men, in person in Barcelona.">
+<meta property="og:image" content="images/hero.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="images/seneca-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@1,400;1,500&family=Inter:wght@300;400;600;700&family=Work+Sans:wght@900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal: #00CED1;
+    --amber: #D4A843;
+    --dark: #080808;
+    --white: #ffffff;
+    --soft: rgba(255,255,255,0.72);
+    --faint: rgba(255,255,255,0.45);
+    --line: rgba(255,255,255,0.14);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--dark);
+    color: var(--white);
+    font-family: 'Inter', system-ui, sans-serif;
+    font-weight: 300;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+  img { display: block; max-width: 100%; }
+
+  /* ---------- layout (mobile first) ---------- */
+  .page { display: flex; flex-direction: column; min-height: 100vh; }
+
+  .photo {
+    position: relative;
+    height: 58vh;
+    min-height: 340px;
+    background: url(images/hero.jpg) center 30% / cover no-repeat;
+  }
+  .photo::after {           /* fade the photo into the dark below it */
+    content: "";
+    position: absolute; inset: 0;
+    background: linear-gradient(to bottom, rgba(8,8,8,0) 55%, var(--dark) 100%);
+  }
+
+  .brand {
+    position: absolute; top: 20px; left: 20px; z-index: 2;
+    display: flex; align-items: center; gap: 10px;
+    font: 700 10px/1 'Inter', sans-serif;
+    letter-spacing: 3.5px; text-transform: uppercase;
+    color: var(--white); text-decoration: none;
+    text-shadow: 0 1px 8px rgba(0,0,0,0.6);
+  }
+  .brand::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--amber); }
+
+  .content {
+    position: relative; z-index: 1;
+    padding: 0 20px 40px;
+    margin-top: -60px;
+    max-width: 620px;
+  }
+
+  .eyebrow {
+    display: block;
+    font: 700 10px/1.6 'Inter', sans-serif;
+    letter-spacing: 3px; text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 14px;
+  }
+  h1 {
+    font-family: 'Work Sans', sans-serif;
+    font-weight: 900;
+    text-transform: uppercase;
+    font-size: clamp(56px, 16vw, 112px);
+    line-height: 0.92;
+    letter-spacing: -2px;
+  }
+  h1 span { color: var(--amber); display: block; }
+  .for-co {
+    font: 700 11px/1 'Inter', sans-serif;
+    letter-spacing: 3.5px; text-transform: uppercase;
+    color: var(--faint);
+    margin-top: 14px;
+  }
+
+  .tagline {
+    font-family: 'Crimson Pro', serif; font-style: italic;
+    font-size: 23px; line-height: 1.35;
+    margin: 26px 0 16px;
+  }
+  .tagline em { color: var(--amber); }
+  .lead { color: var(--soft); font-size: 16px; max-width: 520px; }
+
+  .facts {
+    list-style: none;
+    display: flex; flex-wrap: wrap; gap: 10px 22px;
+    border-top: 1px solid var(--line);
+    padding-top: 18px;
+    margin: 26px 0 30px;
+    font-size: 14px; color: var(--faint);
+  }
+  .facts b { color: var(--white); font-weight: 600; }
+
+  /* ---------- buttons ---------- */
+  .actions { display: flex; flex-direction: column; gap: 12px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    min-height: 56px; padding: 0 28px;
+    font: 700 12px/1 'Inter', sans-serif;
+    letter-spacing: 2.5px; text-transform: uppercase;
+    text-decoration: none; cursor: pointer;
+    border: 1px solid transparent; border-radius: 2px;
+    transition: background .2s, color .2s, border-color .2s, transform .1s;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary { background: var(--amber); color: var(--dark); }
+  .btn-primary:hover { background: #e3b955; }
+  .btn-ghost { background: transparent; color: var(--white); border-color: rgba(255,255,255,0.4); }
+  .btn-ghost:hover { border-color: var(--white); background: rgba(255,255,255,0.06); }
+  .btn:focus-visible, input:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+
+  footer {
+    margin-top: auto;
+    padding: 24px 20px 32px;
+    border-top: 1px solid var(--line);
+    font-size: 13px; color: var(--faint);
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  footer strong { color: var(--white); font-weight: 600; }
+  footer a { color: var(--soft); text-decoration: none; border-bottom: 1px solid var(--line); }
+  footer a:hover { color: var(--white); }
+
+  /* ---------- download form (pop-up) ---------- */
+  dialog {
+    margin: auto;
+    width: min(460px, calc(100% - 32px));
+    max-height: calc(100% - 32px);
+    background: #121212; color: var(--white);
+    border: 1px solid var(--line); border-top: 3px solid var(--amber);
+    padding: 32px 24px 28px;
+  }
+  dialog::backdrop { background: rgba(0,0,0,0.75); backdrop-filter: blur(3px); }
+  .close {
+    position: absolute; top: 10px; right: 12px;
+    background: none; border: 0; color: var(--faint);
+    font-size: 28px; line-height: 1; cursor: pointer; padding: 6px;
+  }
+  .close:hover { color: var(--white); }
+  dialog h2 {
+    font-family: 'Work Sans', sans-serif; font-weight: 900;
+    text-transform: uppercase; font-size: 30px; line-height: 0.95; letter-spacing: -1px;
+    margin-bottom: 10px;
+  }
+  dialog p.sub { color: var(--soft); font-size: 14px; margin-bottom: 22px; }
+  label {
+    display: block;
+    font: 700 10px/1 'Inter', sans-serif; letter-spacing: 2.5px; text-transform: uppercase;
+    color: var(--faint); margin-bottom: 8px;
+  }
+  input[type=text], input[type=email], input[type=tel] {
+    width: 100%; height: 50px; padding: 0 14px;
+    background: var(--dark); color: var(--white);
+    border: 1px solid rgba(255,255,255,0.2); border-radius: 2px;
+    font: 400 16px 'Inter', sans-serif;  /* 16px stops iPhones zooming in */
+    margin-bottom: 18px;
+  }
+  input:focus { border-color: var(--amber); outline: none; }
+  .hp { position: absolute; left: -9999px; }   /* spam trap, hidden from people */
+  .privacy { font-size: 12px; color: var(--faint); margin: 4px 0 18px; }
+  .error { color: #ff8a7a; font-size: 13px; margin-bottom: 14px; display: none; }
+  dialog .btn { width: 100%; }
+  .btn[disabled] { opacity: .6; cursor: wait; }
+  .done { display: none; text-align: left; }
+  .done .tick { color: var(--teal); font-size: 30px; margin-bottom: 8px; }
+
+  /* ---------- desktop ---------- */
+  @media (min-width: 769px) {
+    .page { flex-direction: row-reverse; flex-wrap: wrap; }
+    .photo {
+      flex: 0 0 46%;
+      height: auto; min-height: 100vh;
+      position: sticky; top: 0;
+    }
+    .photo::after { background: linear-gradient(to left, rgba(8,8,8,0) 70%, var(--dark) 100%); }
+    .brand { position: absolute; top: 36px; left: 48px; }
+    h1 { font-size: 88px; }
+    .tagline { margin-top: 22px; }
+    .main { flex: 1 1 54%; display: flex; flex-direction: column; min-height: 100vh; }
+    .content { margin: auto 0; padding: 96px 48px 40px; max-width: 660px; }
+    .actions { flex-direction: row; }
+    footer { flex-direction: row; flex-wrap: wrap; gap: 6px 28px; padding: 24px 48px 32px; }
+    dialog { padding: 40px 36px 32px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="photo" role="img" aria-label="A man sitting in an oak ice barrel on the Seneca rooftop at sunset"></div>
+
+  <a class="brand" href="./">Seneca BCN</a>
+
+  <div class="main">
+    <main class="content">
+      <span class="eyebrow">A 6-month burnout programme for men · Barcelona</span>
+      <h1>The Cold <span>Truth</span></h1>
+      <p class="for-co">For companies</p>
+
+      <p class="tagline">Your best men are the last to say they're struggling. <em>Catch them before burnout does.</em></p>
+      <p class="lead">Six months of weekly work with George Garnish, founder of Seneca, for the men in your company carrying the most. A one-to-one every week, and every week on the Seneca rooftop: breathwork, ice bath and sauna, creativity and honest conversation. The tools are learnt by doing, and they're his to keep.</p>
+
+      <ul class="facts">
+        <li><b>6</b> months</li>
+        <li><b>Weekly</b> 1:1 + rooftop</li>
+        <li><b>In person</b>, Barcelona</li>
+        <li><b>Private</b>, no reports</li>
+      </ul>
+
+      <div class="actions">
+        <button type="button" class="btn btn-primary" id="open-download">Download the programme ↓</button>
+        <a class="btn btn-ghost" href="mailto:seneca.bcn2025@gmail.com?subject=The%20Cold%20Truth%20for%20Companies">Email Seneca</a>
+      </div>
+    </main>
+
+    <footer>
+      <span><strong>George Garnish</strong> · Founder of Seneca, men's coach</span>
+      <span>WhatsApp or call <a href="https://wa.me/34603458071">+34 603 45 80 71</a></span>
+      <span><a href="mailto:seneca.bcn2025@gmail.com">seneca.bcn2025@gmail.com</a></span>
+    </footer>
+  </div>
+</div>
+
+<!-- Download pop-up: details are emailed to Seneca, then the PDF is unlocked -->
+<dialog id="download" aria-labelledby="dl-title">
+  <button type="button" class="close" aria-label="Close" data-close>&times;</button>
+
+  <form id="dl-form" novalidate>
+    <h2 id="dl-title">Get the<br>programme</h2>
+    <p class="sub">The full 6-month programme as a PDF: how it works, what each man gets, and the business case.</p>
+
+    <label for="f-name">Name</label>
+    <input id="f-name" name="name" type="text" autocomplete="name" required>
+
+    <label for="f-email">Work email</label>
+    <input id="f-email" name="email" type="email" autocomplete="email" required>
+
+    <label for="f-phone">Phone number</label>
+    <input id="f-phone" name="phone" type="tel" autocomplete="tel" required>
+
+    <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+    <p class="privacy">Your details go to George at Seneca only, to follow up about the programme. Never shared.</p>
+    <p class="error" id="dl-error" role="alert"></p>
+    <button type="submit" class="btn btn-primary" id="dl-submit">Download the PDF</button>
+  </form>
+
+  <div class="done" id="dl-done" aria-live="polite">
+    <div class="tick">✓</div>
+    <h2>Thank you<span id="dl-first"></span></h2>
+    <p class="sub">Your download should start now. If it doesn't, use the button below. George will be in touch.</p>
+    <a class="btn btn-primary" id="dl-link" href="The-Cold-Truth-for-Companies-Seneca-BCN.pdf" download>Download the PDF</a>
+  </div>
+</dialog>
+
+<script>
+  // Where sign-ups are sent. FormSubmit emails each one to this address.
+  var LEADS_URL = 'https://formsubmit.co/ajax/seneca.bcn2025@gmail.com';
+
+  var dialog = document.getElementById('download');
+  var form = document.getElementById('dl-form');
+  var errorBox = document.getElementById('dl-error');
+  var submit = document.getElementById('dl-submit');
+
+  document.getElementById('open-download').addEventListener('click', function () {
+    dialog.showModal();
+    document.getElementById('f-name').focus();
+  });
+  dialog.addEventListener('click', function (e) {
+    // close on the × or on a click outside the box
+    if (e.target.hasAttribute('data-close') || e.target === dialog) dialog.close();
+  });
+
+  form.addEventListener('input', function () { errorBox.style.display = 'none'; });
+
+  function showError(msg) { errorBox.textContent = msg; errorBox.style.display = 'block'; }
+
+  function unlock(name) {
+    form.style.display = 'none';
+    var first = (name || '').trim().split(' ')[0];
+    document.getElementById('dl-first').textContent = first ? ', ' + first : '';
+    document.getElementById('dl-done').style.display = 'block';
+    document.getElementById('dl-link').click();   // start the download
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    errorBox.style.display = 'none';
+
+    var f = form.elements;
+    var name = f['name'].value.trim();
+    var email = f['email'].value.trim();
+    var phone = f['phone'].value.trim();
+
+    if (!name) return showError('Please add your name.');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showError('Please add a valid email address.');
+    if (phone.replace(/[^0-9]/g, '').length < 6) return showError('Please add a phone number.');
+    if (f['_honey'].value) return;   // a bot filled the hidden field
+
+    submit.disabled = true;
+    submit.textContent = 'One moment…';
+
+    fetch(LEADS_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        name: name,
+        email: email,
+        phone: phone,
+        _subject: 'New programme download: ' + name,
+        _template: 'table',
+        _replyto: email
+      })
+    })
+    .catch(function () { /* if sending fails, still give them the PDF */ })
+    .then(function () { unlock(name); });
+  });
+</script>
+</body>
+</html>
