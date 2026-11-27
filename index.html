@@ -40,8 +40,8 @@
 
   .photo {
     position: relative;
-    height: 58vh;
-    min-height: 340px;
+    height: 42vh;
+    min-height: 280px;
     background: var(--dark);
     overflow: hidden;
   }
@@ -90,85 +90,25 @@
     letter-spacing: -2px;
   }
   h1 span { color: var(--amber); display: block; }
-  .for-co {
-    font: 700 11px/1 'Inter', sans-serif;
-    letter-spacing: 3.5px; text-transform: uppercase;
-    color: var(--faint);
-    margin-top: 14px;
-  }
 
   .tagline {
     font-family: 'Crimson Pro', serif; font-style: italic;
-    font-size: 23px; line-height: 1.35;
-    margin: 26px 0 16px;
+    font-size: 22px; line-height: 1.35;
+    margin: 22px 0 12px;
   }
   .tagline em { color: var(--amber); }
-  .lead { color: var(--soft); font-size: 16px; max-width: 520px; }
+  .lead { color: var(--soft); font-size: 15px; }
 
-  .facts {
-    list-style: none;
-    display: flex; flex-wrap: wrap; gap: 10px 22px;
-    border-top: 1px solid var(--line);
-    padding-top: 18px;
-    margin: 26px 0 30px;
-    font-size: 14px; color: var(--faint);
-  }
-  .facts b { color: var(--white); font-weight: 600; }
 
-  /* ---------- business case + what he gets ---------- */
-  .block { border-top: 1px solid var(--line); padding-top: 34px; margin-top: 44px; }
-  .label {
-    display: block;
-    font: 700 10px/1.6 'Inter', sans-serif;
-    letter-spacing: 3px; text-transform: uppercase;
-    color: var(--amber); margin-bottom: 12px;
-  }
-  h2 {
-    font-family: 'Work Sans', sans-serif; font-weight: 900;
-    text-transform: uppercase; font-size: 32px; line-height: 0.95; letter-spacing: -1px;
-    margin-bottom: 16px;
-  }
-  .block p { color: var(--soft); font-size: 16px; }
-  .stats {
-    display: grid; grid-template-columns: 1fr; gap: 1px;
-    background: var(--line); border: 1px solid var(--line);
-    margin: 24px 0 20px;
-  }
-  .stats div { background: var(--dark); padding: 16px 18px; }
-  .stats b {
-    display: block;
-    font-family: 'Work Sans', sans-serif; font-weight: 900;
-    font-size: 30px; line-height: 1; letter-spacing: -1px; color: var(--white);
-    margin-bottom: 6px;
-  }
-  .stats small { font-size: 13px; color: var(--faint); line-height: 1.4; display: block; }
-  .block .saving {
-    font-family: 'Crimson Pro', serif; font-style: italic;
-    font-size: 23px; line-height: 1.35; color: var(--white);
-    border-left: 3px solid var(--amber); padding-left: 16px;
-    margin: 22px 0 10px;
-  }
-  .saving em { color: var(--amber); }
-  .source { font-size: 11px !important; color: var(--faint) !important; margin-top: 14px; }
-
-  .gets {
-    list-style: none;
-    display: grid; grid-template-columns: 1fr; gap: 0 32px;
-    margin-top: 8px;
-  }
-  .gets li {
-    position: relative;
-    padding: 12px 0 12px 22px;
-    border-bottom: 1px solid var(--line);
+  .case {
     font-size: 15px; color: var(--soft);
+    border-left: 3px solid var(--amber); padding-left: 16px;
+    margin: 16px 0 12px;
   }
-  .gets li::before {
-    content: ""; position: absolute; left: 0; top: 21px;
-    width: 8px; height: 8px; background: var(--teal);
-  }
-  .gets b { color: var(--white); font-weight: 600; }
-  .close-cta { margin-top: 36px; }
-  .block.close-cta .tagline { margin-top: 0; font-size: 23px; color: var(--white); }
+  .case b { color: var(--white); font-weight: 600; }
+  .case em { color: var(--amber); font-style: normal; font-weight: 600; }
+  .more { font-size: 14px; color: var(--faint); margin-bottom: 22px; }
+  .more b { color: var(--white); font-weight: 600; }
 
   /* ---------- buttons ---------- */
   .actions { display: flex; flex-direction: column; gap: 12px; }
@@ -246,7 +186,7 @@
   @media (min-width: 769px) {
     .page { flex-direction: row-reverse; flex-wrap: wrap; }
     .photo {
-      flex: 0 0 46%;
+      flex: 0 0 42%;
       height: 100vh; min-height: 0;
       position: sticky; top: 0;
       align-self: flex-start;
@@ -257,16 +197,13 @@
         linear-gradient(to left, rgba(8,8,8,0) 45%, var(--dark) 100%),
         linear-gradient(to bottom, rgba(8,8,8,0) 75%, var(--dark) 100%);
     }
-    .brand { position: absolute; top: 36px; left: 48px; }
-    h1 { font-size: 88px; }
-    .tagline { margin-top: 22px; }
+    .brand { position: absolute; top: 28px; left: 48px; }
+    h1 { font-size: clamp(52px, 8vh, 84px); }
+    .tagline { margin-top: 12px; }
     .main { flex: 1 1 54%; display: flex; flex-direction: column; min-height: 100vh; }
-    .content { margin: auto 0; padding: 96px 48px 40px; max-width: 660px; }
+    .content { margin: auto 0; padding: min(72px, 9vh) 48px 20px; max-width: 680px; }
     .actions { flex-direction: row; }
-    .stats { grid-template-columns: repeat(3, 1fr); }
-    .gets { grid-template-columns: 1fr 1fr; }
-    h2 { font-size: 40px; }
-    footer { flex-direction: row; flex-wrap: wrap; gap: 6px 28px; padding: 24px 48px 32px; }
+    footer { flex-direction: row; flex-wrap: wrap; gap: 6px 28px; padding: 12px 48px 14px; }
     dialog { padding: 40px 36px 32px; }
   }
 </style>
@@ -280,69 +217,25 @@
 
   <div class="main">
     <main class="content">
-      <span class="eyebrow">A 6-month burnout programme for men · Barcelona</span>
+      <span class="eyebrow">For companies · A 6-month burnout programme for men · Barcelona</span>
       <h1>The Cold <span>Truth</span></h1>
-      <p class="for-co">For companies</p>
 
       <p class="tagline">Your best men are the last to say they're struggling. <em>Catch them before burnout does.</em></p>
-      <p class="lead">Six months of weekly work with George Garnish, founder of Seneca, for the men in your company carrying the most. A one-to-one every week, and every week on the Seneca rooftop: breathwork, ice bath and sauna, creativity and honest conversation. The tools are learnt by doing, and they're his to keep.</p>
+      <p class="lead">Six months of weekly work with George Garnish, founder of Seneca, for the men in your company carrying the most. A weekly one-to-one and a weekly session on the Seneca rooftop: breathwork, ice bath and sauna, creativity and honest conversation.</p>
 
-      <ul class="facts">
-        <li><b>6</b> months</li>
-        <li><b>Weekly</b> 1:1 + rooftop</li>
-        <li><b>In person</b>, Barcelona</li>
-        <li><b>Private</b>, no reports</li>
-      </ul>
+      <p class="case">Mental health is now the second biggest reason people in Spain go off sick, with <b>98.5 days</b> off on average. One senior man off with burnout costs a company around <b>€16,400</b> in direct costs. <em>Six months of The Cold Truth costs less than one sick leave.</em></p>
+
+      <p class="more"><b>Also included:</b> his own breathwork flow, food on the open fire, check-ins through the week, the WhatsApp community and free access to the rooftop. <b>Completely private</b>, no reports.</p>
 
       <div class="actions">
         <button type="button" class="btn btn-primary" data-open-download>Download the programme ↓</button>
         <a class="btn btn-ghost" href="mailto:seneca.bcn2025@gmail.com?subject=The%20Cold%20Truth%20for%20Companies">Email Seneca</a>
       </div>
-
-      <section class="block" aria-labelledby="case-title">
-        <span class="label">The business case</span>
-        <h2 id="case-title">Burnout is on your balance sheet.</h2>
-        <p>Mental health is now the second biggest reason people in Spain go off sick, and the one that keeps them off longest. When a senior man burns out, he isn't off for a week. He's off for three months, and his work stops with him.</p>
-        <div class="stats">
-          <div><b>644,000</b><small>mental-health sick leaves in Spain in 2024, the most on record</small></div>
-          <div><b>98.5 days</b><small>off on average, more than twice an ordinary sick leave</small></div>
-          <div><b>€16,400</b><small>direct cost to you of one senior man off with burnout</small></div>
-        </div>
-        <p class="saving">Six months of The Cold Truth costs <em>less than one sick leave</em>, and gives you back a man who can carry the pressure.</p>
-        <p class="source">Sources: INSS and Ministry of Health 2024. Cost example: a man on €80,000 a year, off for 98 days, before cover, overtime and lost work. Full workings in the programme.</p>
-      </section>
-
-      <section class="block" aria-labelledby="gets-title">
-        <span class="label">What each man gets</span>
-        <h2 id="gets-title">More than a weekly session.</h2>
-        <ul class="gets">
-          <li><b>A weekly one-to-one</b> with George</li>
-          <li><b>Two hours on the rooftop</b>, every week</li>
-          <li><b>His own breathwork flow</b>, built around him</li>
-          <li><b>Ice bath and sauna</b>, two to three rounds, done together</li>
-          <li><b>Food on the open fire</b> and honest conversation</li>
-          <li><b>Check-ins from George</b> through the week</li>
-          <li><b>The Cold Truth community</b> and WhatsApp group</li>
-          <li><b>Free access</b> to the rooftop, the ice bath and the Monday meet-ups</li>
-          <li><b>Drawing and his own canvas</b>, creativity as a tool</li>
-          <li><b>A brother</b> on the programme beside him</li>
-          <li><b>A look back</b> at the end of every phase</li>
-          <li><b>Completely private</b>: no reports, no notes, no scores</li>
-        </ul>
-      </section>
-
-      <div class="close-cta block">
-        <p class="tagline">Everything is in the programme: the six months, phase by phase, and the numbers behind it.</p>
-        <div class="actions">
-          <button type="button" class="btn btn-primary" data-open-download>Download the programme ↓</button>
-          <a class="btn btn-ghost" href="mailto:seneca.bcn2025@gmail.com?subject=The%20Cold%20Truth%20for%20Companies">Email Seneca</a>
-        </div>
-      </div>
     </main>
 
     <footer>
-      <span><strong>George Garnish</strong> · Founder of Seneca, men's coach</span>
-      <span>WhatsApp or call <a href="https://wa.me/34603458071">+34 603 45 80 71</a></span>
+      <span><strong>George Garnish</strong> · Founder of Seneca</span>
+      <span><a href="https://wa.me/34603458071">+34 603 45 80 71</a></span>
       <span><a href="mailto:seneca.bcn2025@gmail.com">seneca.bcn2025@gmail.com</a></span>
     </footer>
   </div>
