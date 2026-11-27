@@ -42,7 +42,14 @@
     position: relative;
     height: 58vh;
     min-height: 340px;
-    background: url(images/hero.jpg) center 30% / cover no-repeat;
+    background: var(--dark);
+    overflow: hidden;
+  }
+  .photo::before {          /* the photo itself, at half strength */
+    content: "";
+    position: absolute; inset: 0;
+    background: url(images/sauna-scream.jpg) center 38% / cover no-repeat;
+    opacity: 0.5;
   }
   .photo::after {           /* fade the photo into the dark below it */
     content: "";
@@ -107,6 +114,61 @@
     font-size: 14px; color: var(--faint);
   }
   .facts b { color: var(--white); font-weight: 600; }
+
+  /* ---------- business case + what he gets ---------- */
+  .block { border-top: 1px solid var(--line); padding-top: 34px; margin-top: 44px; }
+  .label {
+    display: block;
+    font: 700 10px/1.6 'Inter', sans-serif;
+    letter-spacing: 3px; text-transform: uppercase;
+    color: var(--amber); margin-bottom: 12px;
+  }
+  h2 {
+    font-family: 'Work Sans', sans-serif; font-weight: 900;
+    text-transform: uppercase; font-size: 32px; line-height: 0.95; letter-spacing: -1px;
+    margin-bottom: 16px;
+  }
+  .block p { color: var(--soft); font-size: 16px; }
+  .stats {
+    display: grid; grid-template-columns: 1fr; gap: 1px;
+    background: var(--line); border: 1px solid var(--line);
+    margin: 24px 0 20px;
+  }
+  .stats div { background: var(--dark); padding: 16px 18px; }
+  .stats b {
+    display: block;
+    font-family: 'Work Sans', sans-serif; font-weight: 900;
+    font-size: 30px; line-height: 1; letter-spacing: -1px; color: var(--white);
+    margin-bottom: 6px;
+  }
+  .stats small { font-size: 13px; color: var(--faint); line-height: 1.4; display: block; }
+  .block .saving {
+    font-family: 'Crimson Pro', serif; font-style: italic;
+    font-size: 23px; line-height: 1.35; color: var(--white);
+    border-left: 3px solid var(--amber); padding-left: 16px;
+    margin: 22px 0 10px;
+  }
+  .saving em { color: var(--amber); }
+  .source { font-size: 11px !important; color: var(--faint) !important; margin-top: 14px; }
+
+  .gets {
+    list-style: none;
+    display: grid; grid-template-columns: 1fr; gap: 0 32px;
+    margin-top: 8px;
+  }
+  .gets li {
+    position: relative;
+    padding: 12px 0 12px 22px;
+    border-bottom: 1px solid var(--line);
+    font-size: 15px; color: var(--soft);
+  }
+  .gets li::before {
+    content: ""; position: absolute; left: 0; top: 21px;
+    width: 8px; height: 8px; background: var(--teal);
+  }
+  .gets b { color: var(--white); font-weight: 600; }
+  .close-cta { margin-top: 36px; }
+  .block.close-cta .tagline { margin-top: 0; font-size: 23px; color: var(--white); }
 
   /* ---------- buttons ---------- */
   .actions { display: flex; flex-direction: column; gap: 12px; }
@@ -185,16 +247,25 @@
     .page { flex-direction: row-reverse; flex-wrap: wrap; }
     .photo {
       flex: 0 0 46%;
-      height: auto; min-height: 100vh;
+      height: 100vh; min-height: 0;
       position: sticky; top: 0;
+      align-self: flex-start;
     }
-    .photo::after { background: linear-gradient(to left, rgba(8,8,8,0) 70%, var(--dark) 100%); }
+    .photo::before { background-position: center 48%; }
+    .photo::after {
+      background:
+        linear-gradient(to left, rgba(8,8,8,0) 45%, var(--dark) 100%),
+        linear-gradient(to bottom, rgba(8,8,8,0) 75%, var(--dark) 100%);
+    }
     .brand { position: absolute; top: 36px; left: 48px; }
     h1 { font-size: 88px; }
     .tagline { margin-top: 22px; }
     .main { flex: 1 1 54%; display: flex; flex-direction: column; min-height: 100vh; }
     .content { margin: auto 0; padding: 96px 48px 40px; max-width: 660px; }
     .actions { flex-direction: row; }
+    .stats { grid-template-columns: repeat(3, 1fr); }
+    .gets { grid-template-columns: 1fr 1fr; }
+    h2 { font-size: 40px; }
     footer { flex-direction: row; flex-wrap: wrap; gap: 6px 28px; padding: 24px 48px 32px; }
     dialog { padding: 40px 36px 32px; }
   }
@@ -203,7 +274,7 @@
 <body>
 <div class="page">
 
-  <div class="photo" role="img" aria-label="A man sitting in an oak ice barrel on the Seneca rooftop at sunset"></div>
+  <div class="photo" role="img" aria-label="A man shouting as he comes out of the sauna"></div>
 
   <a class="brand" href="./">Seneca BCN</a>
 
@@ -224,8 +295,48 @@
       </ul>
 
       <div class="actions">
-        <button type="button" class="btn btn-primary" id="open-download">Download the programme ↓</button>
+        <button type="button" class="btn btn-primary" data-open-download>Download the programme ↓</button>
         <a class="btn btn-ghost" href="mailto:seneca.bcn2025@gmail.com?subject=The%20Cold%20Truth%20for%20Companies">Email Seneca</a>
+      </div>
+
+      <section class="block" aria-labelledby="case-title">
+        <span class="label">The business case</span>
+        <h2 id="case-title">Burnout is on your balance sheet.</h2>
+        <p>Mental health is now the second biggest reason people in Spain go off sick, and the one that keeps them off longest. When a senior man burns out, he isn't off for a week. He's off for three months, and his work stops with him.</p>
+        <div class="stats">
+          <div><b>644,000</b><small>mental-health sick leaves in Spain in 2024, the most on record</small></div>
+          <div><b>98.5 days</b><small>off on average, more than twice an ordinary sick leave</small></div>
+          <div><b>€16,400</b><small>direct cost to you of one senior man off with burnout</small></div>
+        </div>
+        <p class="saving">Six months of The Cold Truth costs <em>less than one sick leave</em>, and gives you back a man who can carry the pressure.</p>
+        <p class="source">Sources: INSS and Ministry of Health 2024. Cost example: a man on €80,000 a year, off for 98 days, before cover, overtime and lost work. Full workings in the programme.</p>
+      </section>
+
+      <section class="block" aria-labelledby="gets-title">
+        <span class="label">What each man gets</span>
+        <h2 id="gets-title">More than a weekly session.</h2>
+        <ul class="gets">
+          <li><b>A weekly one-to-one</b> with George</li>
+          <li><b>Two hours on the rooftop</b>, every week</li>
+          <li><b>His own breathwork flow</b>, built around him</li>
+          <li><b>Ice bath and sauna</b>, two to three rounds, done together</li>
+          <li><b>Food on the open fire</b> and honest conversation</li>
+          <li><b>Check-ins from George</b> through the week</li>
+          <li><b>The Cold Truth community</b> and WhatsApp group</li>
+          <li><b>Free access</b> to the rooftop, the ice bath and the Monday meet-ups</li>
+          <li><b>Drawing and his own canvas</b>, creativity as a tool</li>
+          <li><b>A brother</b> on the programme beside him</li>
+          <li><b>A look back</b> at the end of every phase</li>
+          <li><b>Completely private</b>: no reports, no notes, no scores</li>
+        </ul>
+      </section>
+
+      <div class="close-cta block">
+        <p class="tagline">Everything is in the programme: the six months, phase by phase, and the numbers behind it.</p>
+        <div class="actions">
+          <button type="button" class="btn btn-primary" data-open-download>Download the programme ↓</button>
+          <a class="btn btn-ghost" href="mailto:seneca.bcn2025@gmail.com?subject=The%20Cold%20Truth%20for%20Companies">Email Seneca</a>
+        </div>
       </div>
     </main>
 
@@ -278,9 +389,11 @@
   var errorBox = document.getElementById('dl-error');
   var submit = document.getElementById('dl-submit');
 
-  document.getElementById('open-download').addEventListener('click', function () {
-    dialog.showModal();
-    document.getElementById('f-name').focus();
+  document.querySelectorAll('[data-open-download]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      dialog.showModal();
+      document.getElementById('f-name').focus();
+    });
   });
   dialog.addEventListener('click', function (e) {
     // close on the × or on a click outside the box
